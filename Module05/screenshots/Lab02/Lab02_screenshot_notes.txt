@@ -1,0 +1,59 @@
+CISC7204 Assignment 01 - Module 05, Lab02 (Model Evaluation and Refinement: Laptop Pricing)
+Notes on the screenshots and the results they contain
+================================================================================
+
+Each entry is named after the screenshot it accompanies; the matching .png is in
+this folder. The data is the laptop table read from the local file
+laptop_pricing_dataset_mod2.csv. Sections longer than one readable image are split
+into parts, and the parts run continuously.
+
+--------------------------------------------------------------------------------
+Lab02_import_and_load_data:
+--------------------------------------------------------------------------------
+Setup and loading. The browser-only installation and download lines are replaced by
+short notes explaining the substitution, the local file is read, and the two leftover
+index columns are dropped so the frame matches the table used in the earlier laptop
+labs. Removing those two columns first means every later column reference addresses the
+features rather than bookkeeping.
+
+--------------------------------------------------------------------------------
+Lab02_task_1:
+--------------------------------------------------------------------------------
+Task #1 separates the target from the features, splits the data while reserving a tenth
+for testing, fits a single-variable model and reports a four-fold cross-validation
+average. The individual fold scores printed just before show how widely the estimate
+varies, which is the reason an average is reported at all rather than a single number.
+
+--------------------------------------------------------------------------------
+Lab02_task_2:
+--------------------------------------------------------------------------------
+Task #2 re-splits the data and records the score as the polynomial order increases,
+keeping the lower orders nested inside the higher ones so the comparison is fair. The
+plot of the scores identifies the point where extra flexibility stops helping, which is
+a decision that can be read off the figure instead of argued about.
+
+--------------------------------------------------------------------------------
+Lab02_task_3:
+--------------------------------------------------------------------------------
+Task #3 combines the polynomial transformation with a Ridge penalty and sweeps the
+penalty across a wide range. Two curves are drawn, one for the training data and one for
+the test data, and the distance between them at small penalties is the overfitting
+problem seen once more - this time with a remedy attached.
+
+--------------------------------------------------------------------------------
+Lab02_task_4:
+--------------------------------------------------------------------------------
+Task #4 replaces the hand-written sweep with a grid search over the same penalty range
+and a four-fold split, then reports the chosen setting, the cross-validation score and
+the score on the test data. Reporting all three makes the model's performance verifiable:
+a reader can see what was selected, how it scored during selection, and how it then
+performed on data it had never seen.
+
+================================================================================
+Screenshots covered: 5, running from the import step through Task #1 to #4 with
+nothing omitted
+Summary: the whole lab rests on one distinction, between a model that fits the data it
+was given and a model that works on data it has not seen. Four tasks build the machinery
+to measure that difference, and the final grid search automates the choice that was
+previously made by eye.
+================================================================================

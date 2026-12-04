@@ -1,0 +1,68 @@
+CISC7204 Assignment 01 - Module 04, Lab02 (Model Development: Laptop Pricing)
+Notes on the screenshots and the results they contain
+================================================================================
+
+Each entry is named after the screenshot it accompanies; the matching .png is in
+this folder. The data is the cleaned laptop table exported in Module 02, read from
+the local file laptops_mod2.csv. Sections longer than one readable image are split
+into parts, and the parts run continuously.
+
+--------------------------------------------------------------------------------
+Lab02_import_and_load_data:
+--------------------------------------------------------------------------------
+The cleaned laptop table is read from the local file, and the browser-only download
+cells are left unrun. The setup is the same pattern as the other labs in this module:
+the libraries are imported once at the top and the data comes from disk, so everything
+that follows can be reproduced without a network connection.
+
+--------------------------------------------------------------------------------
+Lab02_task_1:
+--------------------------------------------------------------------------------
+Task #1 fits a single-variable model on the feature that the earlier analysis identified
+as the most significant, then checks it two ways: a distribution plot comparing
+predicted with actual values, and the two standard error measures. The fit is weak, and
+the overlapping curves already show this before the numbers are read - a useful pairing,
+since either view alone would be less convincing.
+
+--------------------------------------------------------------------------------
+Lab02_task_2:
+--------------------------------------------------------------------------------
+Task #2 repeats the exercise using all the features that carried a low probability
+value in the earlier analysis. The score rises substantially and the two distribution
+curves move visibly closer together, so the picture and the number agree. That agreement
+is the reassuring part: a score can be computed wrongly, but a score and a plot agreeing
+is harder to fake.
+
+--------------------------------------------------------------------------------
+Lab02_task_3_part_1:
+--------------------------------------------------------------------------------
+Task #3 turns to polynomial fits of increasing degree on a single feature, drawing each
+curve over the data points so the shape can be judged directly. The higher-degree curves
+bend to pass close to individual points, which is the first visible sign of overfitting
+and the reason the next part reports measures rather than relying on the plots.
+
+--------------------------------------------------------------------------------
+Lab02_task_3_part_2:
+--------------------------------------------------------------------------------
+The error and score are printed for each polynomial degree together. Comparing the
+simplest and the most complex side by side shows that the gain from raising the degree
+is modest, while the model becomes harder to interpret - a trade-off to weigh rather
+than a clear win.
+
+--------------------------------------------------------------------------------
+Lab02_task_4:
+--------------------------------------------------------------------------------
+Task #4 assembles the whole sequence into a pipeline, scaling the features, generating
+polynomial terms and fitting the model inside one object, and then reports the error and
+score for that combined model. Placing the steps in one object is what makes the
+sequence repeatable on new data rather than a set of commands that has to be run by
+hand in the right order.
+
+================================================================================
+Screenshots covered: 6, running from the import step through Task #1 to #4 with
+nothing omitted
+Summary: the same workflow is applied four times, each time with a little more
+machinery - one feature, then all of them, then polynomial terms, and finally a
+pipeline that carries the whole sequence. The scores rise at each step, and the reason
+for each rise is visible in the plots rather than asserted.
+================================================================================

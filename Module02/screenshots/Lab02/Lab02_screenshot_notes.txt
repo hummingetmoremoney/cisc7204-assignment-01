@@ -1,0 +1,73 @@
+CISC7204 Assignment 01 - Module 02, Lab02 (Data Wrangling: Laptop Pricing)
+Notes on the screenshots and the results they contain
+================================================================================
+
+Each entry is named after the screenshot it accompanies; the matching .png is in
+this folder. The data is the laptop catalogue, read from the local file laptops.csv.
+The lab exports a cleaned version, which is the table reused by the laptop labs of
+Modules 03 and 04.
+
+--------------------------------------------------------------------------------
+Lab02_import_and_load_data:
+--------------------------------------------------------------------------------
+The file already carries a header, so it is read with named columns, unlike the car
+data. Long decimals in the screen measurements are rounded before the unit conversion
+so that the results stay readable. The download cell is skipped again and the local
+copy is used.
+
+--------------------------------------------------------------------------------
+Lab02_task_1:
+--------------------------------------------------------------------------------
+Two checks are compared. The first rows contain no gaps, which on its own would
+suggest that the data is complete. Counting every column shows two columns with a
+small number of missing values, so completeness has to be counted rather than judged
+from a preview.
+
+--------------------------------------------------------------------------------
+Lab02_task_2:
+--------------------------------------------------------------------------------
+Each incomplete column is filled according to what its values represent. A weight is a
+measurement, so the gaps are filled with the average. A screen size is a standard size
+rather than a continuous scale, so an average would produce a size that is not sold and
+the most frequent value is used instead.
+
+--------------------------------------------------------------------------------
+Lab02_task_3:
+--------------------------------------------------------------------------------
+Both columns are converted to numeric types. This is only possible after the two
+previous steps, since a column cannot be stored numerically while it contains a
+placeholder character, and a text column cannot be converted while it contains missing
+values. The three steps therefore form a fixed order rather than a suggested one.
+
+--------------------------------------------------------------------------------
+Lab02_task_4:
+--------------------------------------------------------------------------------
+Units are converted and the columns renamed together, because a name that disagrees
+with the unit would mislead every later calculation. One column is then rescaled by
+dividing by its maximum. The largest value becomes 1 while the smallest does not
+become 0, so this rescales to a common upper bound rather than to a fixed range.
+
+--------------------------------------------------------------------------------
+Lab02_task_5:
+--------------------------------------------------------------------------------
+Prices are grouped into three bands using evenly spaced cut points, and the chart that
+follows shows how the machines distribute across the tiers, which is clearer than the
+same counts presented as numbers. One setting ensures that the cheapest record falls
+inside the lowest band instead of being recorded as missing.
+
+--------------------------------------------------------------------------------
+Lab02_task_6:
+--------------------------------------------------------------------------------
+The screen types are converted into separate two-valued columns, attached to the table,
+and the original text column is removed. The preview shows several transformations at
+once: a size in inches, a rescaled value, a weight in pounds and a price band. The
+export uses a relative path so the notebook runs on any machine, and the finished file
+is the starting point for the laptop labs of Modules 03 and 04.
+
+================================================================================
+Screenshots covered: 7, running from the import step through Task #1 to #6
+Summary: only two columns and a small number of records require attention. The lab
+shows that the order of the repairs is fixed and that the filling value follows from
+the meaning of the variable. The exported table contains no text column left to
+interfere with later modelling.
+================================================================================

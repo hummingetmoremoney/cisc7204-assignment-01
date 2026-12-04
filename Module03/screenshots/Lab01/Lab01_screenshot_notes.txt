@@ -1,0 +1,140 @@
+CISC7204 Assignment 01 - Module 03, Lab01 (Exploratory Data Analysis: Used Cars Pricing)
+Notes on the screenshots and the results they contain
+================================================================================
+
+Each entry is named after the screenshot it accompanies; the matching .png is in
+this folder. The data is the cleaned car table produced at the end of Module 02, read
+from the local file usedcars.csv. Sections longer than one readable image are split
+into parts, and the parts run continuously.
+
+--------------------------------------------------------------------------------
+Lab01_import_and_load_data:
+--------------------------------------------------------------------------------
+The cleaned table from the previous module is loaded and its column types are listed.
+Because the wrangling stage already converted every numeric column, the listing is
+uniform, which is the check that the earlier work carried over intact. The
+installation cell is left unrun, since the packages required here are already present
+in the local environment.
+
+--------------------------------------------------------------------------------
+Lab01_question_1:
+--------------------------------------------------------------------------------
+Question #1 asks for the type of a single column, and the answer is one value.
+The call that follows is more informative: a correlation table covering every numeric
+column at once. Reading it requires knowing that the diagonal is always one, and that
+the useful content sits in the remaining cells, where each pair of variables shows how
+strongly they move together.
+
+--------------------------------------------------------------------------------
+Lab01_question_2_part_1:
+--------------------------------------------------------------------------------
+Question #2 selects four columns and returns their correlation table, which is the
+first time a relationship is examined within a chosen group of variables rather than
+across the whole table. The section then turns to scatterplots and uses engine size
+against price as the example of a positive relationship. The correlation figure that
+follows puts a single number on the visual impression.
+
+--------------------------------------------------------------------------------
+Lab01_question_2_part_2:
+--------------------------------------------------------------------------------
+Two further variables are plotted to contrast the shapes. Fuel consumption produces a
+downward slope, so the two quantities move in opposite directions, while engine speed
+produces an almost flat line and no correlation. The three cases together show that a
+scatterplot and a coefficient describe the same relationship, and that a weak
+relationship appears as a cloud with no direction.
+
+--------------------------------------------------------------------------------
+Lab01_question_3a:
+--------------------------------------------------------------------------------
+Question 3a asks for the correlation between one measurement and price, and the result
+is a value close to zero. The number matters less than the habit the step establishes:
+the two columns have to be selected explicitly, because a correlation can only be
+computed between numeric columns.
+
+--------------------------------------------------------------------------------
+Lab01_question_3b_part_1:
+--------------------------------------------------------------------------------
+Question 3b verifies the weak correlation by drawing the relationship, and the nearly
+flat line agrees with the small coefficient from the previous question. The notebook
+then changes method, because the tool used for categorical variables is the boxplot
+rather than the scatterplot: the interest lies in how prices spread inside a category
+instead of in the trend of a single line.
+
+--------------------------------------------------------------------------------
+Lab01_question_3b_part_2:
+--------------------------------------------------------------------------------
+Two further categorical variables are compared. Engine location separates the two
+groups clearly, with one sitting far above the other, and the drive wheels separate the
+categories as well, with one type the most expensive. The section then moves from
+pictures to summary statistics, and the first table covers only the numeric columns,
+which is the default behaviour of the function and worth remembering.
+
+--------------------------------------------------------------------------------
+Lab01_question_3b_part_3:
+--------------------------------------------------------------------------------
+Asking explicitly for the text columns produces the other half of the picture: counts,
+the most frequent value and how often it occurs. That step also uses an older way of
+naming text columns, which the installed library now reports as outdated and prints
+with a warning; the equivalent modern form returns the same table without one. Value
+counts are then used to show that one category in the engine location column holds only
+a few cars, which is a reason not to draw conclusions from it.
+
+--------------------------------------------------------------------------------
+Lab01_question_3b_part_4:
+--------------------------------------------------------------------------------
+The grouping section averages price within categories. One of the two demonstration
+cells is left unrun, because its original form is no longer accepted by the installed
+library version while the table still contains a text column; the version that groups
+by two variables performs the same operation and works. The result is then reshaped
+into a table with one variable down the rows and another across the columns, which is
+the form required before a heat map can be drawn, and empty combinations are filled
+with zero.
+
+--------------------------------------------------------------------------------
+Lab01_question_4_part_1:
+--------------------------------------------------------------------------------
+Question #4 groups the cars by body style and averages the price of each group, the
+same operation as the earlier demonstration applied to a different key. Two categories
+sit clearly above the rest while the remaining three stay close together, so the
+grouping does separate something despite the weak separation seen in the boxplot.
+The grouped table is then fed into a heat map.
+
+--------------------------------------------------------------------------------
+Lab01_question_4_part_2:
+--------------------------------------------------------------------------------
+The labelled heat map repeats the picture with the category names added and rotated so
+they stay readable, since the default version conveys none of them. The notebook then
+distinguishes two variables moving together from one causing the other, and introduces
+the two measures used to test it. One cell is left unrun here as well, because a
+correlation call on the whole table is no longer accepted while text columns are
+present; the same call already succeeded earlier in a form restricted to numeric
+columns.
+
+--------------------------------------------------------------------------------
+Lab01_question_4_part_3:
+--------------------------------------------------------------------------------
+The same test is repeated for each measurement against price, one pair at a time, which
+is why this section reads as a list rather than a single table. Each block prints a
+coefficient and a probability value, and the pattern holds: the physical measurements
+of the car are strongly related to its price, and the probability value is small enough
+to rule out chance. Repeating a fixed procedure across many variables is the practical
+organising principle here.
+
+--------------------------------------------------------------------------------
+Lab01_question_4_part_4:
+--------------------------------------------------------------------------------
+The last two variables are the fuel consumption measures, and both produce negative
+coefficients, which agrees with the earlier scatterplots where a higher value went with
+a lower price. The closing summary collects the outcome of the whole section: physical
+size and weight are the strongest signals for price, while fuel use and engine speed are
+the weakest. That list becomes the input to the modelling work in the next module.
+
+================================================================================
+Screenshots covered: 13, running from the import step through Question #1 to #4 with
+nothing omitted
+Summary: the same question is worked through in three forms, first as pictures, then as
+summary statistics and finally as a pair-by-pair test, and the three agree with each
+other. The physical dimensions and weight of a car explain its price far better than its
+engine speed or its fuel consumption, which narrows the choice of variables for the
+models that follow.
+================================================================================

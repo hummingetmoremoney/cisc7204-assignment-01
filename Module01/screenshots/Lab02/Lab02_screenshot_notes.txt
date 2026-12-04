@@ -1,0 +1,69 @@
+CISC7204 Assignment 01 - Module 01, Lab02 (Importing Data Sets: Laptop Pricing)
+Notes on the screenshots and the results they contain
+================================================================================
+
+Each entry is named after the screenshot it accompanies; the matching .png is in
+this folder. The data is a laptop pricing catalogue read from the local file
+laptop_pricing_dataset_base.csv, and it is reused by the practice labs of the later
+modules.
+
+--------------------------------------------------------------------------------
+Lab02_import_and_load_data:
+--------------------------------------------------------------------------------
+The download cells are written for a browser-based environment, so they are skipped
+and the local file is read instead. The file is loaded without column names, which
+keeps the effect of naming them in the following tasks measurable rather than assumed.
+
+--------------------------------------------------------------------------------
+Lab02_task_1:
+--------------------------------------------------------------------------------
+The first rows show that the table is unnamed, that values mix labels, codes and
+measurements, and that records are grouped by brand. The last point means a preview
+represents one manufacturer rather than the market, so it is not a sample of the
+whole.
+
+--------------------------------------------------------------------------------
+Lab02_task_2:
+--------------------------------------------------------------------------------
+Supplying the twelve column names makes the table readable and exposes a mismatch:
+the column described as a screen size in inches contains centimetres. A column name
+does not guarantee its contents, and a later module corrects this column. The ten-row
+view also shows repeated hardware combinations, so the file is a catalogue of
+configurations rather than unrelated products.
+
+--------------------------------------------------------------------------------
+Lab02_task_3:
+--------------------------------------------------------------------------------
+Replacing the question marks with missing values is what allows the later checks to
+give meaningful answers. The end of the table is shown rather than the beginning,
+which confirms that the whole file was treated and its shape preserved.
+
+--------------------------------------------------------------------------------
+Lab02_task_4:
+--------------------------------------------------------------------------------
+Two columns are stored as text although every value in them is numeric, as a
+consequence of the placeholders handled in the previous task. One missing value
+therefore affects an entire column instead of a single record, and no arithmetic can
+be performed on it until the type is corrected.
+
+--------------------------------------------------------------------------------
+Lab02_task_5:
+--------------------------------------------------------------------------------
+Requesting statistics for all columns returns averages for the measurements and
+frequency counts for the labels. The row giving the number of values present also
+identifies the columns that remain incomplete, so this diagnosis comes from the
+summary itself rather than from a separate check.
+
+--------------------------------------------------------------------------------
+Lab02_task_6:
+--------------------------------------------------------------------------------
+The closing summary reports the size of the table and the columns that are not fully
+populated. Read with the type listing, it reduces the problems in this data set to a
+short list: two columns to repair and a small number of incomplete records.
+
+================================================================================
+Screenshots covered: 7, running from the import step through Task #1 to #6
+Summary: the file is small and largely well structured, but two columns arrive as
+text with gaps in them. The lab ends with those columns identified, their extent
+measured and their intended types established, which is the brief for Module 02.
+================================================================================

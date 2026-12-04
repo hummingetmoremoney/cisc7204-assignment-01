@@ -1,0 +1,138 @@
+CISC7204 Assignment 01 - Module 04, Lab01 (Model Development: Used Cars Pricing)
+Notes on the screenshots and the results they contain
+================================================================================
+
+Each entry is named after the screenshot it accompanies; the matching .png is in
+this folder. The data is the cleaned car table produced in Module 02, read from the
+local file usedcars.csv. Sections longer than one readable image are split into
+parts, and the parts run continuously.
+
+--------------------------------------------------------------------------------
+Lab01_import_and_load_data_part_1:
+--------------------------------------------------------------------------------
+The cleaned table is read from the local file, and the browser-only download cells are
+left unrun because the data already sits on disk. The preview shows the columns added
+during wrangling, including the two fuel-type indicators, so the modelling stage starts
+from a numeric table rather than from text that would have to be converted first.
+
+--------------------------------------------------------------------------------
+Lab01_import_and_load_data_part_2:
+--------------------------------------------------------------------------------
+This is the worked example the rest of the module is built on: an empty regression
+object is created, one predictor is chosen, the model is fitted and used to predict,
+and the intercept and slope are read off. The fitted numbers agree with the equation
+printed immediately afterwards, so the demonstration and its stated conclusion match.
+The example also sets the expectation that one variable explains only part of the
+price, which is what the later questions try to improve on.
+
+--------------------------------------------------------------------------------
+Lab01_question_1_part_1:
+--------------------------------------------------------------------------------
+Questions #1a to #1d repeat that procedure with a different predictor, engine size.
+The same four steps appear in the same order - create the object, fit it, read the
+coefficients, write out the equation - and the resulting equation shows a much larger
+effect per unit than the first example. Working through a familiar procedure on a new
+variable is the point here, and printing the equation rather than only the coefficients
+makes the result readable at a glance.
+
+--------------------------------------------------------------------------------
+Lab01_question_1_part_2:
+--------------------------------------------------------------------------------
+The model is then extended to several predictors at once. The coefficients come back as
+a list in the same order as the columns were supplied, so reading them depends on
+remembering that order - a small but real hazard as the list grows. The intercept also
+changes sign compared with the single-variable model, which is expected once several
+variables share the explanation.
+
+--------------------------------------------------------------------------------
+Lab01_question_2_part_1:
+--------------------------------------------------------------------------------
+Question #2 fits a two-predictor model and asks for its coefficients. The instructive
+part is the comparison with the earlier fits: adding a second predictor moves both
+coefficients, because each one now measures its effect while the other is held
+constant. The same figure therefore has two different meanings depending on the model
+it comes from.
+
+--------------------------------------------------------------------------------
+Lab01_question_2_part_2:
+--------------------------------------------------------------------------------
+The first visual check plots one predictor against price and fixes the vertical axis to
+start at zero. Forcing the axis has a practical purpose: it makes this plot directly
+comparable with the ones that follow. The downward slope is the visual form of the
+negative coefficient reported above.
+
+--------------------------------------------------------------------------------
+Lab01_question_2_part_3:
+--------------------------------------------------------------------------------
+A second predictor is plotted the same way, and the contrast is immediate - this cloud
+has no direction, and the fitted line is nearly flat. Putting a weak candidate beside a
+strong one is a faster way to judge which variables deserve a place in a model than
+comparing tables of coefficients.
+
+--------------------------------------------------------------------------------
+Lab01_question_3_part_1:
+--------------------------------------------------------------------------------
+Question #3 asks which of the two variables is more closely related to price, and the
+correlation table answers it without ambiguity. The residual plot that follows shows
+how far each prediction misses by; the spread of the residuals confirms that a straight
+line leaves some structure unexplained, which is the argument for the curved fits later
+in the lab.
+
+--------------------------------------------------------------------------------
+Lab01_question_3_part_2:
+--------------------------------------------------------------------------------
+With several predictors a scatterplot can no longer show the fit, so the comparison is
+made through the distribution of predicted values against the actual ones. The two
+curves sit close together over most of the range, which is the visual counterpart of
+the multiple-regression score reported later. Reading a model through the shape of a
+distribution is a technique worth keeping.
+
+--------------------------------------------------------------------------------
+Lab01_question_3_part_3:
+--------------------------------------------------------------------------------
+A curved fit is added for comparison. The printed polynomial expression and the list of
+its coefficients are two views of the same model, and the curve visibly follows the data
+more closely than the straight line did. This is the case for polynomial regression,
+along with the reminder that a better fit costs a harder-to-read model.
+
+--------------------------------------------------------------------------------
+Lab01_question_4:
+--------------------------------------------------------------------------------
+Question #4 raises the polynomial order to eleven, and the printed expression shows how
+quickly the model stops being humanly readable. The section then changes approach:
+transform several predictors at once, and let a pipeline combine scaling, transformation
+and regression into one object. Judging a model by its measured performance rather than
+by its formula is the practical lesson of this part.
+
+--------------------------------------------------------------------------------
+Lab01_question_5_part_1:
+--------------------------------------------------------------------------------
+Question #5 builds the pipeline from a list of named steps, which keeps the whole
+sequence in a single object and makes it reusable. The section then measures the models
+on the data they were trained on, and the single-variable model scores clearly lower
+than the multiple-regression one, which is what the plots had already suggested.
+
+--------------------------------------------------------------------------------
+Lab01_question_5_part_2:
+--------------------------------------------------------------------------------
+The error measures put a size on that difference: the multiple-regression model is much
+more accurate than the single-variable one, with the polynomial fit between them. The
+last cells use one model to predict prices across a range of values and plot the result,
+which is the step from evaluating a model to actually using it.
+
+--------------------------------------------------------------------------------
+Lab01_question_5_part_3:
+--------------------------------------------------------------------------------
+The closing section compares the three models on both measures and reaches a verdict:
+the multiple-regression model is the best compromise between accuracy and simplicity.
+That conclusion matches what the numbers implied, which is the reason for computing the
+measures rather than trusting the plots alone.
+
+================================================================================
+Screenshots covered: 14, running from the import step through Question #1 to #5 with
+nothing omitted
+Summary: the lab moves from one predictor to several and then to a curved fit, and each
+step is checked twice, once visually and once numerically. The multiple-regression model
+comes out ahead, and the way that decision is reached - two measures, several models,
+one comparison - is the reusable part of the exercise.
+================================================================================

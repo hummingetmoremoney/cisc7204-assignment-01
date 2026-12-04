@@ -1,0 +1,124 @@
+CISC7204 Assignment 01 - Module 02, Lab01 (Data Wrangling: Used Cars Pricing)
+Notes on the screenshots and the results they contain
+================================================================================
+
+Each entry is named after the screenshot it accompanies; the matching .png is in
+this folder. The data is the same car catalogue used in Module 01, and the lab turns
+it into the cleaned table that the later modules reuse. Sections that were too tall
+for one readable image are split into parts, and the parts run continuously.
+
+--------------------------------------------------------------------------------
+Lab01_import_and_clean_data_part_1:
+--------------------------------------------------------------------------------
+The file is loaded with its column names supplied at the start, so the table is
+readable from the outset. The same defect as in Module 01 appears again: a column
+holding question marks where values belong. Such a column is omitted from summary
+statistics, so it can appear healthy while being unusable.
+
+--------------------------------------------------------------------------------
+Lab01_import_and_clean_data_part_2:
+--------------------------------------------------------------------------------
+Every column is checked for missing values. The result is more informative than the
+question marks visible on screen: several columns are incomplete, and one of them is
+missing in roughly a fifth of the rows. That proportion rules out discarding the
+column and points to filling the gaps instead.
+
+--------------------------------------------------------------------------------
+Lab01_import_and_clean_data_part_3:
+--------------------------------------------------------------------------------
+Three options are available for missing data: remove the record, remove the column, or
+substitute a value. Filling is chosen because no column is damaged badly enough to be
+discarded. The substitute is computed from the column itself before being applied.
+A version difference also means the in-place form of the operation does nothing, so
+the column is checked afterwards rather than assumed to have changed.
+
+--------------------------------------------------------------------------------
+Lab01_question_1_part_1:
+--------------------------------------------------------------------------------
+Question #1 applies the same procedure to another column, then deals with a case where
+an average is meaningless: labels cannot be averaged, since doing so produces a value
+that does not occur in the data. The most frequent label is used instead, chosen by
+code so that the decision can be repeated. Records without a price are then removed
+and the index restarted.
+
+--------------------------------------------------------------------------------
+Lab01_question_1_part_2:
+--------------------------------------------------------------------------------
+Type conversion follows. The before and after listings show the same columns changing
+from text to numbers. One column is deliberately left unchanged because it still needs
+to be filled first; converting it at this point would fail, so the order of the
+repairs is determined by the data rather than by preference.
+
+--------------------------------------------------------------------------------
+Lab01_question_1_part_3:
+--------------------------------------------------------------------------------
+Units are standardised, using fuel consumption as the example. The conversion reverses
+the meaning of the value, so a lower figure becomes the better result. The operation
+is applied to the whole column at once rather than row by row, and the original column
+is kept beside the converted one for comparison.
+
+--------------------------------------------------------------------------------
+Lab01_question_2:
+--------------------------------------------------------------------------------
+The conversion is repeated on a second column and the column is renamed in the same
+step, which prevents a name that disagrees with its units from misleading later
+calculations. The second half rescales two dimensions by their maximum so that
+measurements on different scales become comparable.
+
+--------------------------------------------------------------------------------
+Lab01_question_3_part_1:
+--------------------------------------------------------------------------------
+The rescaling is extended to the remaining dimension. Attention then turns to a column
+with too many distinct values to be useful in that form. The distribution is plotted
+before any grouping is decided, and its concentration at the low end with a long upper
+tail is what justifies grouping the variable at all.
+
+--------------------------------------------------------------------------------
+Lab01_question_3_part_2:
+--------------------------------------------------------------------------------
+The column is cut into three bands using evenly spaced boundaries. The resulting
+groups are strongly unbalanced, with very few observations in the highest one, which
+affects how the variable behaves in any later analysis. The counts are also presented
+as a chart, which makes that imbalance visible immediately.
+
+--------------------------------------------------------------------------------
+Lab01_question_3_part_3:
+--------------------------------------------------------------------------------
+The same variable is shown in two forms, separating the shape of a distribution from
+the size of the groups taken from it. The section then converts a two-valued text
+column into numeric form, which appears as true and false rather than as 0 and 1,
+the same information stored differently.
+
+--------------------------------------------------------------------------------
+Lab01_question_3_part_4:
+--------------------------------------------------------------------------------
+The converted columns are renamed and attached to the table, and the original text
+column is removed. The renaming is necessary because a name such as "gas" carries no
+meaning once the table is read apart from its context. The same view shows two earlier
+repairs in place: a column that held question marks now holds numbers, and a dimension
+in raw units is now on a common scale.
+
+--------------------------------------------------------------------------------
+Lab01_question_4:
+--------------------------------------------------------------------------------
+Question #4 repeats the pattern for a further column. The substantive work is naming,
+since the abbreviations in this column are less self-explanatory than those handled
+earlier and have to be written out in full. The column is also checked for remaining
+gaps before it is converted.
+
+--------------------------------------------------------------------------------
+Lab01_question_5:
+--------------------------------------------------------------------------------
+The last group of converted columns is attached and the original text column removed.
+Neither step produces output, so the evidence of success is the exported file rather
+than anything on screen. That file is the input to the following modules and reflects
+every decision taken in this lab.
+
+================================================================================
+Screenshots covered: 13, running from the import and cleaning steps through
+Question #1 to #5 with nothing omitted
+Summary: a file with missing values spread across several columns and five numeric
+columns stored as text leaves the lab as a fully numeric table. Each repair follows
+from a measured quantity rather than from assumption, and the exported clean table is
+reused by Modules 03 to 05.
+================================================================================

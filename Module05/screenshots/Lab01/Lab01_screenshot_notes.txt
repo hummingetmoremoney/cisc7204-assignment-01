@@ -1,0 +1,143 @@
+CISC7204 Assignment 01 - Module 05, Lab01 (Model Evaluation and Refinement: Used Cars Pricing)
+Notes on the screenshots and the results they contain
+================================================================================
+
+Each entry is named after the screenshot it accompanies; the matching .png is in
+this folder. The data is the cleaned car table, read from the local file usedcars.csv.
+Sections longer than one readable image are split into parts, and the parts run
+continuously.
+
+--------------------------------------------------------------------------------
+Lab01_import_and_load_data_part_1:
+--------------------------------------------------------------------------------
+Setup. The table is reduced to its numeric columns at the very start, which removes the
+text features once and for all, and two plotting functions are defined so the same
+figures can be rebuilt later without repeating the code. The browser-only installation
+and download lines are replaced by short notes explaining why they are unnecessary on a
+local installation.
+
+--------------------------------------------------------------------------------
+Lab01_import_and_load_data_part_2:
+--------------------------------------------------------------------------------
+The target is separated from the features and the data is split into a training and a
+testing part. Printing the sizes of both parts is a small habit worth keeping, because
+it confirms that the requested proportion was actually applied rather than assumed.
+
+--------------------------------------------------------------------------------
+Lab01_question_1:
+--------------------------------------------------------------------------------
+Question #1 asks for a different split proportion and reports the score on both halves.
+The training score comes out clearly higher than the testing score, which is the first
+appearance of the gap that the rest of the lab is about. Two numbers on the same scale
+and a visible distance between them is a more effective warning than any written
+explanation of overfitting.
+
+--------------------------------------------------------------------------------
+Lab01_question_2:
+--------------------------------------------------------------------------------
+Question #2 introduces cross-validation, which replaces a single split with several and
+reports the individual fold scores next to their average. The spread matters as much as
+the average here: one fold scores close to zero, which warns that the estimate depends
+heavily on which rows happen to land in which fold. A second call shows how to switch the
+scoring to an error measure, which reverses the meaning of a good result.
+
+--------------------------------------------------------------------------------
+Lab01_question_3_part_1:
+--------------------------------------------------------------------------------
+Question #3 repeats the cross-validation with fewer folds, and the resulting average
+differs slightly from the previous one - a concrete illustration that the fold count is
+a choice with consequences. Cross-validated prediction is then used to obtain a fitted
+value for every row, and the section continues with a model trained on several features.
+
+--------------------------------------------------------------------------------
+Lab01_question_3_part_2:
+--------------------------------------------------------------------------------
+The predicted values from the multi-feature model are compared with the actual values
+for the training data. The two curves overlap closely, which is what one expects when a
+model is judged on the data it was fitted to, and it is precisely why a separate test
+set is needed.
+
+--------------------------------------------------------------------------------
+Lab01_question_3_part_3:
+--------------------------------------------------------------------------------
+The same comparison drawn for the testing data shows the curves separating. Placed next
+to the previous screenshot, this pair makes the central problem of the lab visible in
+one glance: a model that looks accurate on its training data can perform noticeably
+worse on data it has not seen. The section then fits a flexible polynomial model on a
+single feature.
+
+--------------------------------------------------------------------------------
+Lab01_question_3_part_4:
+--------------------------------------------------------------------------------
+A fifth-degree polynomial is fitted on a single feature and then scored on both halves
+of the data. The training score is respectable while the testing score collapses, which
+is the textbook signature of overfitting and the reason the following section introduces
+a penalty on the coefficients. Seeing the two scores side by side is far more convincing
+than being told that flexible models can fail.
+
+--------------------------------------------------------------------------------
+Lab01_question_3_part_5:
+--------------------------------------------------------------------------------
+The score is plotted against the polynomial order, and the curve makes the trade-off
+visible in a single image: performance improves, reaches a peak, and then falls away as
+the model becomes more flexible. A figure like this turns a judgement call into
+something that can be read off directly.
+
+--------------------------------------------------------------------------------
+Lab01_question_4_part_1:
+--------------------------------------------------------------------------------
+Questions #4a to #4d apply the polynomial transformation to several features at once and
+fit a linear model on the expanded set. Printing the shape of the transformed data shows
+how fast the number of columns grows: a modest degree applied to a few features already
+multiplies them several times over, which is the mechanism behind the overfitting seen
+above.
+
+--------------------------------------------------------------------------------
+Lab01_question_4_part_2:
+--------------------------------------------------------------------------------
+Question #4e predicts on the transformed test data, and #4f asks for a written reading of
+the resulting plot. The answer recorded in the cell describes where the predictions run
+high and where they run low, which is a useful reminder that a single summary score
+hides systematic errors of this kind.
+
+--------------------------------------------------------------------------------
+Lab01_question_4_part_3:
+--------------------------------------------------------------------------------
+Ridge regression is introduced as a way of limiting how much influence any single
+coefficient can have. A model is fitted with a small penalty and used to predict, and
+the loop that follows sweeps the penalty from almost nothing to very large, with a
+progress bar reporting both scores at each step. Watching the two scores move together
+is what makes the role of the penalty concrete.
+
+--------------------------------------------------------------------------------
+Lab01_question_4_part_4:
+--------------------------------------------------------------------------------
+The results of the sweep are plotted. The training score declines steadily as the
+penalty grows while the validation score rises and then falls away, and it is the shape
+of the two curves together - not either curve alone - that identifies a sensible penalty.
+
+--------------------------------------------------------------------------------
+Lab01_question_5:
+--------------------------------------------------------------------------------
+Question #5 replaces the hand-written loop with a search over a grid of penalty values
+and reports the score of the selected model on the test data. The grid search then picks
+an unexpectedly large penalty, and the test score is higher than anything the manual
+sweep produced, which is a good argument for letting the search do the comparing.
+
+--------------------------------------------------------------------------------
+Lab01_question_6:
+--------------------------------------------------------------------------------
+Question #6 runs a grid search over two settings at once, the penalty and whether the
+features are normalised first, and prints the best combination together with the
+validation and test scores. Searching two settings simultaneously is the natural
+extension of the previous question and the last piece of machinery the module
+introduces.
+
+================================================================================
+Screenshots covered: 15, running from the import step through Question #1 to #6 with
+nothing omitted
+Summary: the lab follows one idea from end to end - a model that scores well on its
+training data is not necessarily good - and answers it with three tools: a held-out
+test set, cross-validation, and a penalty that restrains the model. Each tool is
+measured before and after, so the improvement is demonstrated rather than claimed.
+================================================================================

@@ -1,0 +1,65 @@
+CISC7204 Assignment 01 - Module 01, Lab01 (Importing Data Sets: Used Cars Pricing)
+Notes on the screenshots and the results they contain
+================================================================================
+
+Each entry is named after the screenshot it accompanies; the matching .png is in
+this folder. The data is a public car catalogue, read from the local file auto.csv.
+
+--------------------------------------------------------------------------------
+Lab01_import_and_load_data:
+--------------------------------------------------------------------------------
+The file is read without column names, which confirms that the first line holds data
+rather than headings. One column contains question marks where values should be.
+A single non-numeric character is enough to stop an entire column being stored as
+numbers, and summary statistics skip such columns, so the defect remains invisible
+until the rows themselves are inspected.
+
+--------------------------------------------------------------------------------
+Lab01_question_1_part_1:
+--------------------------------------------------------------------------------
+Question #1 uses the last rows of the table. Because the file is sorted by
+manufacturer, those rows represent one brand, so a preview reflects the ordering of
+the file rather than the market. The same section supplies the real attribute names
+and converts the question marks into missing values, with the before and after views
+placed together as evidence that the substitution took effect.
+
+--------------------------------------------------------------------------------
+Lab01_question_1_part_2:
+--------------------------------------------------------------------------------
+Only the records with an unknown price are removed. The distinction is deliberate:
+price is the value to be predicted, so a record without it cannot support a model,
+whereas a record missing another attribute remains usable and can be completed later.
+The number of rows falls slightly, which is an acceptable cost.
+
+--------------------------------------------------------------------------------
+Lab01_question_2_part_1:
+--------------------------------------------------------------------------------
+The list of column names describes how the file is organised: identifiers and
+categories first, the target value last. The type listing that follows shows several
+columns stored as text although they hold numbers. The cause is the question marks
+handled earlier, not a fault in the original file.
+
+--------------------------------------------------------------------------------
+Lab01_question_2_part_2:
+--------------------------------------------------------------------------------
+Only the numeric columns appear in the summary, which indicates that most of this data
+set is categorical rather than measured. The spread of values is uneven in places,
+with a small number of high observations stretching some columns. Adding the text
+columns produces a compact profile of the sample.
+
+--------------------------------------------------------------------------------
+Lab01_question_3:
+--------------------------------------------------------------------------------
+Statistics can be requested for selected columns instead of the whole table, which is
+a faster way to examine one property at a time. The two columns chosen behave
+differently, one staying close to its average and the other varying more widely. The
+final audit lists the columns that still contain gaps, which is the work the next
+module has to complete.
+
+================================================================================
+Screenshots covered: 6, running from the import step through Question #1 to #3
+Summary: the file contains the expected attributes for the cars, but several numeric
+columns are stored as text and a number of values are missing. Module 01 establishes
+which columns are affected and how serious each case is; the repairs belong to
+Module 02.
+================================================================================

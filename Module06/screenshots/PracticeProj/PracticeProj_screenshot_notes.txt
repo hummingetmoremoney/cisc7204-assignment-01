@@ -1,0 +1,69 @@
+CISC7204 Assignment 01 - Module 06, Practice Project (Insurance Cost Analysis)
+Notes on the screenshots and the results they contain
+================================================================================
+
+Each entry is named after the screenshot it accompanies; the matching .png is in
+this folder. The data is the insurance table read from the local file
+medical_insurance_dataset.csv. The author and copyright sections at the end of the
+notebook are not captured; the last screenshot stops at the closing sentence.
+
+--------------------------------------------------------------------------------
+PracticeProj_import_and_load_data:
+--------------------------------------------------------------------------------
+Setup. The installation lines belong to the browser version of the project, so they are
+turned into short notes that say why they are being skipped; running them again would
+pull the pinned library versions forward. The table is read from the local copy of the
+file instead of the remote address, which keeps the project runnable without a network
+connection and keeps the numbers reproducible.
+
+--------------------------------------------------------------------------------
+PracticeProj_task_1:
+--------------------------------------------------------------------------------
+Task #1 reads a file that carries no header row, prints the first ten rows, attaches the
+seven column names given in the project description, and converts the question marks into
+recognised missing values. The last two steps are not interchangeable: before the
+replacement the marks are ordinary text, and a later search for missing entries would
+report none at all.
+
+--------------------------------------------------------------------------------
+PracticeProj_task_2:
+--------------------------------------------------------------------------------
+Task #2 first names the columns that are short of entries, then fills each one according
+to what it measures. The smoking flag takes the value that occurs most often, the age
+column takes its average, and both are returned to whole numbers afterwards. Rounding
+the charge column to two decimals closes the section, and the table is complete from
+that point on.
+
+--------------------------------------------------------------------------------
+PracticeProj_task_3:
+--------------------------------------------------------------------------------
+Task #3 looks at the target from three angles: a scatter of charge against body mass
+index with a fitted line, a box plot split by smoking status, and the full correlation
+table. The two plots say different things. Body mass index produces a weak upward drift,
+while the smoking split separates two clearly different levels of charge.
+
+--------------------------------------------------------------------------------
+PracticeProj_task_4:
+--------------------------------------------------------------------------------
+Task #4 builds three models of increasing complexity: one that uses smoking status
+alone, one that uses all six attributes, and a pipeline that rescales the attributes,
+expands them into combinations and then fits a straight line. Each step scores higher
+than the one before. The final figure describes how closely the model reproduces the
+rows it was fitted on, so it is not yet an estimate of future accuracy.
+
+--------------------------------------------------------------------------------
+PracticeProj_task_5:
+--------------------------------------------------------------------------------
+Task #5 reserves a fifth of the rows for testing, fits a penalised regression on the
+remainder, and then repeats the fit after expanding the attributes into second order
+terms. The test score falls well below the earlier figures, which is what an honest
+estimate looks like. The second order terms recover part of that gap on rows the model
+had not seen.
+
+================================================================================
+Screenshots covered: 6, running from the setup and import step through Tasks #1 to #5
+with nothing omitted
+Summary: the project follows one line of reasoning, from a file whose structure and
+missing values both need repair, to a model whose accuracy is finally measured on rows
+it was never trained on.
+================================================================================

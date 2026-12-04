@@ -1,0 +1,90 @@
+CISC7204 Assignment 01 - Module 03, Lab02 (Exploratory Data Analysis: Laptop Pricing)
+Notes on the screenshots and the results they contain
+================================================================================
+
+Each entry is named after the screenshot it accompanies; the matching .png is in
+this folder. The data is the cleaned laptop table exported at the end of Module 02,
+read here from the local file laptops_mod2.csv. Sections longer than one readable
+image are split into parts, and the parts run continuously.
+
+--------------------------------------------------------------------------------
+Lab02_import_and_load_data:
+--------------------------------------------------------------------------------
+The libraries are imported once at the top, and the download steps written for a
+browser-based environment are skipped so that the cleaned table is read directly from
+the local folder. The note under those cells states that the same substitution can be
+made. Reading the table back confirms the effect of the previous module's work: the
+screen size is already in inches and the weight in pounds.
+
+--------------------------------------------------------------------------------
+Lab02_task_1_part_1:
+--------------------------------------------------------------------------------
+Task #1 starts with the continuous variables, plotting each against price. Processor
+speed produces a visible upward trend and screen size produces none. The exercises are
+deliberately repetitive, so the value lies in noticing that the shape of the cloud,
+rather than the presence of a line, is what decides whether a variable is worth
+keeping.
+
+--------------------------------------------------------------------------------
+Lab02_task_1_part_2:
+--------------------------------------------------------------------------------
+The third measurement is plotted as well, followed by correlation figures for all three
+at once, and the outcome is that only processor speed shows a meaningful relationship
+with price. This is why the plots are paired with a numeric check: the pictures are
+quick to produce but hard to judge, while the coefficient settles the question. The
+section then switches to categorical variables, where groups are compared instead of
+following a trend.
+
+--------------------------------------------------------------------------------
+Lab02_task_1_part_3:
+--------------------------------------------------------------------------------
+Three categorical variables are compared with boxplots: graphics processor, operating
+system and number of cores. The number of cores separates the price ranges most
+clearly, while the operating system barely divides them at all. Showing several
+variables in the same form makes the differences between them read at a glance.
+
+--------------------------------------------------------------------------------
+Lab02_task_1_part_4:
+--------------------------------------------------------------------------------
+The last two comparisons are memory and storage. Memory produces a clear step between
+the groups, whereas storage is almost entirely flat, which suggests that capacity is
+distributed more evenly across the catalogue than the other features. Taken with the
+earlier parts, the section has identified processor speed, core count and memory as the
+features worth carrying forward.
+
+--------------------------------------------------------------------------------
+Lab02_task_2:
+--------------------------------------------------------------------------------
+Task #2 asks for a statistical description covering both numeric and text columns, and
+the two calls print one table each. The numeric table reads like a price list in
+miniature: a wide spread of prices, a modest range of core counts, and a processor
+speed that has already been rescaled into the range produced in Module 02. The text
+half confirms the categories that were visible in the plots.
+
+--------------------------------------------------------------------------------
+Lab02_task_3:
+--------------------------------------------------------------------------------
+Task #3 groups the laptops by graphics processor and core count, averages the price of
+each combination, and reshapes the result into a table. The averages rise in both
+directions, so each variable contributes something rather than repeating the other,
+which is a reason to keep both. The heat map turns that pattern into a colour gradient
+growing across the grid.
+
+--------------------------------------------------------------------------------
+Lab02_task_4:
+--------------------------------------------------------------------------------
+Task #4 replaces the visual comparison with a formal test, running one procedure across
+nine variables and printing a coefficient and a probability value for each. The
+physical measurements of the machine and its memory come out strongest, while screen
+size and weight show almost no relationship with price. The distinction between the two
+numbers is the point of the exercise: the coefficient states how strong a relationship
+is, and the probability value states how likely it is to have occurred by chance.
+
+================================================================================
+Screenshots covered: 8, running from the import step through Task #1 to #4 with
+nothing omitted
+Summary: one comparison is repeated across many features and checked in two ways, by
+picture and by a formal test, and the two agree. Processor speed, core count, memory
+and the physical size of the machine emerge as the features that carry real signal
+about price, while the rest of the catalogue is largely noise.
+================================================================================

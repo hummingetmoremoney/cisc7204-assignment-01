@@ -1,0 +1,107 @@
+CISC7204 Assignment 01 - Module 06, Final Project (House Sales in King County, USA)
+Notes on the screenshots and the results they contain
+================================================================================
+
+Each entry is named after the screenshot it accompanies; the matching .png is in
+this folder. The data is the housing table read from the local file
+kc_house_data_NaN.csv. The author and copyright sections at the end of the notebook
+are not captured; the last screenshot stops after Question 10.
+
+--------------------------------------------------------------------------------
+FinalProj_import_and_load_data:
+--------------------------------------------------------------------------------
+Setup and loading. The download helper and the remote address belong to the browser
+version of the project, so both are replaced by notes and the table is read from the
+local copy of the file. Printing the shape straight after reading confirms that the
+whole table arrived, and the first five rows show that the index and the identifier are
+kept as ordinary columns at this stage.
+
+--------------------------------------------------------------------------------
+FinalProj_question_1:
+--------------------------------------------------------------------------------
+Question 1 lists the type recorded for each column. Nearly everything is numeric, and
+the single exception is the sale date, which is held as text. That one column is the
+reason a correlation table cannot be produced over the whole frame later on without
+first setting the text column aside.
+
+--------------------------------------------------------------------------------
+FinalProj_question_2:
+--------------------------------------------------------------------------------
+Question 2 removes the identifier column and the leftover index column, then prints the
+summary statistics of what remains. The counts in that summary are the useful part: two
+columns hold fewer entries than the rest of the table. Their missing entries are filled
+with the average of each column, and a second count confirms that none are left.
+
+--------------------------------------------------------------------------------
+FinalProj_question_3:
+--------------------------------------------------------------------------------
+Question 3 counts the houses for every distinct number of floors and presents the result
+as a table. The distribution is heavily concentrated. Single storey and two storey homes
+account for the large majority, the half storey variants are a small minority, and three
+storey homes are rare.
+
+--------------------------------------------------------------------------------
+FinalProj_question_4:
+--------------------------------------------------------------------------------
+Question 4 compares sale price for houses with and without a waterfront view in one box
+plot. The two groups sit at clearly different levels and the waterfront group carries
+many more extreme high values. This is the first sign that the view flag carries real
+information about price.
+
+--------------------------------------------------------------------------------
+FinalProj_question_5:
+--------------------------------------------------------------------------------
+Question 5 plots price against the above-ground area with a fitted line, and the slope
+is plainly upward, so the two move together. The same screenshot continues with the
+correlation of every numeric column against price, ordered from weakest to strongest.
+Living area, grade and above-ground area come out on top, and longitude is close to
+unrelated; the straight-line fit on longitude alone that follows produces a near
+worthless score and confirms the ranking.
+
+--------------------------------------------------------------------------------
+FinalProj_question_6:
+--------------------------------------------------------------------------------
+Question 6 fits a single-attribute model that predicts price from living area and
+reports the score. One attribute explains a moderate share of the variation, a large step
+up from the longitude model in the previous screenshot, though most of the price is still
+unexplained.
+
+--------------------------------------------------------------------------------
+FinalProj_question_7:
+--------------------------------------------------------------------------------
+Question 7 puts the eleven attributes listed by the exercise into one model and reports
+the score. Adding location, grade and the remaining property measurements lifts the
+result above the single-attribute model, although the fit is still only moderate.
+
+--------------------------------------------------------------------------------
+FinalProj_question_8:
+--------------------------------------------------------------------------------
+Question 8 builds the model as a pipeline: the attributes are rescaled, expanded into
+polynomial combinations, and then combined by a straight line. The score improves again.
+This section also introduces the split of the data into training and testing parts, which
+is what the next two screenshots depend on.
+
+--------------------------------------------------------------------------------
+FinalProj_question_9:
+--------------------------------------------------------------------------------
+Question 9 fits a penalised regression on the training part alone and reports the score
+on the held-out part. The figure is noticeably lower than the pipeline result from the
+previous screenshot. That gap is the price of measuring accuracy on rows the model never
+saw.
+
+--------------------------------------------------------------------------------
+FinalProj_question_10:
+--------------------------------------------------------------------------------
+Question 10 repeats the penalised regression after expanding both subsets into second
+order terms. The held-out score rises above the previous one, so the extra combinations
+help rather than harm. The project closes with its best test result produced by its most
+elaborate model.
+
+================================================================================
+Screenshots covered: 11, running from the setup and import step through Questions 1 to 10
+with nothing omitted
+Summary: the ten questions move from describing the table, to repairing it, to ranking
+which features matter, and finally to comparing models on data they were not trained on.
+The scores recorded along the way rise with each added feature, and only the last two
+screenshots measure something a future price could rely on.
+================================================================================
